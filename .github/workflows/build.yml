@@ -14,6 +14,7 @@ jobs:
           ZIP_FILE=$(ls -1 *.zip | head -n 1)
           unzip -o "$ZIP_FILE"
           sed -i 's/tooling-preview/tooling.preview/g' FocusZero/app/build.gradle.kts
+          sed -i 's/, allow = /, /g' FocusZero/app/src/main/java/com/focuszero/app/service/FocusZeroTileService.kt FocusZero/app/src/main/java/com/focuszero/app/ui/viewmodel/FocusZeroViewModel.kt
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
