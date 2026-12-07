@@ -13,6 +13,7 @@ jobs:
         run: |
           ZIP_FILE=$(ls -1 *.zip | head -n 1)
           unzip -o "$ZIP_FILE"
+          sed -i 's/tooling-preview/tooling.preview/g' FocusZero/app/build.gradle.kts
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
